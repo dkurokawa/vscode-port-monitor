@@ -1,11 +1,19 @@
 import * as net from 'net';
 import { PortInfo, GroupConfigs, ProcessInfo } from './config';
 
+type PortConfig = { host: string; port: number; label: string; group: string; groupConfigs?: GroupConfigs };
+
+interface MonitoringSession {
+    interval: NodeJS.Timeout;
+    portConfigs: PortConfig[];
+    callback: (results: PortInfo[]) => void;
+}
+
 /**
  * Simple port monitoring functionality
  */
 export class PortMonitor {
-    private monitoringIntervals: Map<string, NodeJS.Timeout> = new Map();
+    private sessions: Map<string, MonitoringSession> = new Map();
 
     /**
      * Check single port status
@@ -76,12 +84,12 @@ export class PortMonitor {
      * @returns Monitoring ID
      */
     public async startMonitoring(
-        portConfigs: Array<{host: string; port: number; label: string; group: string; groupConfigs?: GroupConfigs}>,
+        portConfigs: PortConfig[],
         intervalMs: number,
         callback: (results: PortInfo[]) => void
     ): Promise<string> {
         const monitorId = `monitor_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-        
+
         // Initial check
         const initialResults = await this.checkMultiplePorts(portConfigs);
         callback(initialResults);
@@ -95,7 +103,7 @@ export class PortMonitor {
             }
         }, intervalMs);
 
-        this.monitoringIntervals.set(monitorId, interval);
+        this.sessions.set(monitorId, { interval, portConfigs, callback });
         return monitorId;
     }
 
@@ -104,20 +112,25 @@ export class PortMonitor {
      * @param monitorId Monitoring ID to stop
      */
     public stopMonitoring(monitorId: string): void {
-        const interval = this.monitoringIntervals.get(monitorId);
-        if (interval) {
-            clearInterval(interval);
-            this.monitoringIntervals.delete(monitorId);
+        const session = this.sessions.get(monitorId);
+        if (session) {
+            clearInterval(session.interval);
+            this.sessions.delete(monitorId);
         }
     }
 
     /**
-     * Force update for a monitoring session
+     * Force an immediate re-check for a monitoring session, outside the
+     * regular interval cycle, and deliver the results through its callback.
      * @param monitorId Monitoring ID
      */
     public async forceUpdate(monitorId: string): Promise<void> {
-        // In this simplified version, force update is just a trigger for the next check
-        // The actual update will happen in the next interval cycle
+        const session = this.sessions.get(monitorId);
+        if (!session) {
+            return;
+        }
+        const results = await this.checkMultiplePorts(session.portConfigs);
+        session.callback(results);
     }
 
     /**
@@ -268,9 +281,9 @@ export class PortMonitor {
      * Dispose all monitoring sessions
      */
     public dispose(): void {
-        for (const interval of this.monitoringIntervals.values()) {
-            clearInterval(interval);
+        for (const session of this.sessions.values()) {
+            clearInterval(session.interval);
         }
-        this.monitoringIntervals.clear();
+        this.sessions.clear();
     }
 }

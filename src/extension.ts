@@ -826,7 +826,7 @@ Click "Open Settings" in the notification to configure your ports.`;
         settings["portMonitor.intervalMs"] = 5000;
         settings["portMonitor.statusIcons"] = {
             "inUse": "🟢",
-            "free": "⚪"
+            "free": "⚪️"
         };
 
         // Write settings.json

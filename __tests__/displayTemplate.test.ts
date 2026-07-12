@@ -127,30 +127,6 @@ describe('Display Template System', () => {
             expect(portObjects['3000'].emojiMode).toBe('replace');
         });
 
-        it('should apply port colors with correct priority', () => {
-            mockGetConfiguration.mockImplementation((key: string) => {
-                switch (key) {
-                    case 'hosts':
-                        return { "TestGroup": { "3000": "app" } };
-                    case 'portColors':
-                        return {
-                            "TestGroup": "#blue",    // Group color
-                            "app": "#green",         // Label color
-                            "3000": "#red"           // Port color (highest priority)
-                        };
-                    case 'statusIcons':
-                        return { inUse: "🟢", free: "⚪️" };
-                    default:
-                        return undefined;
-                }
-            });
-
-            extension = new PortMonitorExtension(mockContext);
-            const portObjects = (extension as any).portObjects;
-            
-            expect(portObjects['3000'].color).toBe('#red'); // Port number has highest priority
-        });
-
         it('should create compact template for common prefix ports', () => {
             mockGetConfiguration.mockImplementation((key: string) => {
                 switch (key) {

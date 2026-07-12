@@ -89,5 +89,7 @@ forAI.txt
 # Old VSIX packages
 *.vsix
 
-# But include CLAUDE.md
-!CLAUDE.md
+# Internal / AI tooling (do not publish)
+CLAUDE.md
+.claude/
+*.bak

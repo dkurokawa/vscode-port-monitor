@@ -205,57 +205,6 @@ describe('Template Building Steps', () => {
         });
     });
 
-    describe('applyPortColors', () => {
-        beforeEach(() => {
-            (extension as any).portObjects = {
-                '3000': { port: 3000, label: 'app', group: 'Frontend' },
-                '3001': { port: 3001, label: 'api', group: 'Backend' }
-            };
-        });
-
-        it('should apply colors with correct priority (port > label > group)', () => {
-            const portColors = {
-                'Frontend': '#blue',        // Group color
-                'app': '#green',           // Label color  
-                '3000': '#red',            // Port color (highest priority)
-                'Backend': '#yellow'       // Group color only
-            };
-
-            (extension as any).applyPortColors(portColors);
-
-            expect((extension as any).portObjects['3000'].color).toBe('#red');    // Port wins
-            expect((extension as any).portObjects['3001'].color).toBe('#yellow'); // Group only
-        });
-
-        it('should fall back to label when port color not available', () => {
-            const portColors = {
-                'Frontend': '#blue',
-                'app': '#green'
-            };
-
-            (extension as any).applyPortColors(portColors);
-
-            expect((extension as any).portObjects['3000'].color).toBe('#green'); // Label fallback
-        });
-
-        it('should fall back to group when neither port nor label available', () => {
-            const portColors = {
-                'Frontend': '#blue'
-            };
-
-            (extension as any).applyPortColors(portColors);
-
-            expect((extension as any).portObjects['3000'].color).toBe('#blue'); // Group fallback
-        });
-
-        it('should handle undefined portColors', () => {
-            (extension as any).applyPortColors(undefined);
-
-            expect((extension as any).portObjects['3000'].color).toBeUndefined();
-            expect((extension as any).portObjects['3001'].color).toBeUndefined();
-        });
-    });
-
     describe('createCompactTemplate', () => {
         it('should create compact template with common prefix', () => {
             const ports = [

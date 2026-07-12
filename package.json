@@ -118,18 +118,19 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "lint": "eslint src",
     "package": "vsce package",
-    "publish": "vsce publish",
-    "version": "npm run generate-docs && git add -A",
-    "postversion": "./scripts/post-version.sh",
-    "generate-docs": "./scripts/generate-docs.sh"
+    "publish": "vsce publish"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@types/jest": "^30.0.0",
     "@types/node": "^20.19.4",
     "@types/vscode": "^1.60.0",
+    "eslint": "^9.39.5",
     "jest": "^30.0.2",
     "ts-jest": "^29.4.0",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.63.0"
   }
 }

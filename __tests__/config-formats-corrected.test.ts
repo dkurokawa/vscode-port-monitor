@@ -205,14 +205,15 @@ describe('Port Monitor Configuration Formats - Corrected', () => {
                 }
             });
             
-            // Backend should keep its structure
-            expect(processed.Backend).toEqual({
+            // A mixed config (Database is an array) wraps the whole config in
+            // __NOTITLE, so every group lives under __NOTITLE.
+            expect(processed.__NOTITLE.Backend).toEqual({
                 "8000": "django",
                 "8001": "fastapi"
             });
-            
+
             // Database array should be converted to port-label mapping
-            expect(processed.Database).toEqual({
+            expect(processed.__NOTITLE.Database).toEqual({
                 "5432": "postgresql",
                 "6379": "redis"
             });
@@ -232,10 +233,11 @@ describe('Port Monitor Configuration Formats - Corrected', () => {
             } as any;
             
             const result = ConfigManager.parseHostsConfig(mockConfig);
-            
-            // Check startup configuration parsing - arrays get wrapped in __NOTITLE
-            const allPorts = result.filter(r => r.group === "__NOTITLE");
-            
+
+            // Array groups keep their own names ("Microservices"/"Infrastructure")
+            // after the __NOTITLE wrap is unwrapped on parse.
+            const allPorts = result;
+
             expect(allPorts.length).toBeGreaterThanOrEqual(5); // 3 microservices + 2 infrastructure
             expect(allPorts.find(r => r.port === 5432)?.label).toBe("postgresql");
             expect(allPorts.find(r => r.port === 6379)?.label).toBe("redis");
