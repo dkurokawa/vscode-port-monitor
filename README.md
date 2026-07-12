@@ -1,7 +1,9 @@
 # VSCode Port Monitor
 
-[![Visual Studio Marketplace](https://img.shields.io/badge/Visual%20Studio-Marketplace-blue)](https://marketplace.visualstudio.com/items?itemName=)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/dkurokawa.vscode-port-monitor)](https://marketplace.visualstudio.com/items?itemName=dkurokawa.vscode-port-monitor)
+[![Visual Studio Marketplace Installs](https://img.shields.io/visual-studio-marketplace/i/dkurokawa.vscode-port-monitor)](https://marketplace.visualstudio.com/items?itemName=dkurokawa.vscode-port-monitor)
+[![CI](https://github.com/dkurokawa/vscode-port-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/dkurokawa/vscode-port-monitor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 
 A VS Code extension for real-time monitoring of multiple host and port statuses in the status bar.
@@ -23,7 +25,9 @@ Features intelligent configuration processing that automatically handles simple 
 - 🚨 **Smart error detection** (detailed configuration validation)
 - 💡 **Helpful error messages** (specific fix suggestions)
 
-## 📸 Screenshots
+## 📸 Status Bar Preview
+
+The extension renders monitored ports compactly in the status bar:
 
 ```
 localhost: 300[🟢user:0|⚪️car:1|⚪️2|⚪️3|🟢4]
@@ -257,7 +261,6 @@ Click the status bar to open the port selector and manage processes:
 | `portMonitor.displayOptions.separator` | Port separator character | `"|"` |
 | `portMonitor.displayOptions.showFullPortNumber` | Show full port numbers | `false` |
 | `portMonitor.enableProcessKill` | Enable process kill feature | `true` |
-| `portMonitor.enableLogViewer` | Enable log viewer | `true` |
 
 ### Port Specification Methods
 - **Number**: `3000`
@@ -419,7 +422,7 @@ Supported development environments include:
 ## 🔧 Developer Information
 
 ### Requirements
-- Node.js 14.x or higher
+- Node.js 16.x or higher
 - VS Code 1.60.0 or higher
 
 ### Local Development
@@ -449,9 +452,3 @@ MIT License - See [LICENSE](LICENSE) file for details.
 ## 🤝 Contributing
 
 Pull requests and issues are welcome! See [docs/SPECIFICATION.md](docs/SPECIFICATION.md) for details.
-
----
-
-
----
-**Development Status**: 🚧 Currently under active development

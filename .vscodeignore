@@ -16,7 +16,9 @@ node_modules/**
 # Development files
 .gitignore
 .gitattributes
+.github/**
 .eslintrc.json
+eslint.config.mjs
 .prettierrc
 jest.config.json
 jest.setup.js

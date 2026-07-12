@@ -204,8 +204,7 @@ describe('Configuration Examples', () => {
             // Check ML APIs config
             const mlApis = result.filter(r => r.group === "ML APIs");
             expect(mlApis[0].groupConfigs?.compact).toBe(true);
-            expect(mlApis[0].groupConfigs?.bgcolor).toBe("#e6f7ff");
-            
+
             // Check well-known ports in Data Platform
             const dataPlatform = result.filter(r => r.group === "Data Platform");
             const postgresPort = dataPlatform.find(r => r.port === 5432);

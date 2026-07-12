@@ -482,8 +482,10 @@ describe('Port Monitor Configuration Formats', () => {
             const dbPorts = result.filter(r => r.group === "Database");
             expect(dbPorts[0].groupConfigs?.compact).toBe(false); // default
             
-            // Check well-known ports - Services is now under __NOTITLE
-            const servicePorts = result.filter(r => r.group === "__NOTITLE");
+            // A mixed config (array + object groups) wraps the whole config in
+            // __NOTITLE, but on parse each nested subgroup keeps its own name,
+            // so the array group "Services" stays "Services".
+            const servicePorts = result.filter(r => r.group === "Services");
             const httpPort = servicePorts.find(r => r.port === 80);
             expect(httpPort?.label).toBe("http");
         });
